@@ -1,0 +1,17 @@
+owner,team,issue,billing_customer_id,billing_customer_name,detail
+Sam Ortega,BD,outreach_to_customer,BIL-506,Corvid Retail Group,"ACT-0010: outbound email to a customer contact by Riley Chen, logged on ACC-008"
+Sam Ortega,BD,outreach_to_customer,BIL-506,Corvid Retail Group,"ACT-0011: outbound email to a customer contact by Riley Chen, logged on ACC-008"
+Sam Ortega,RevOps,other_org,BIL-503,Quillon Health,"Find the owner of ORG-1031 (pending), an org on the same domain"
+Sam Ortega,RevOps,org_link,BIL-504,Marlowe Analytics Ltd,"Confirm new org, CRM org id is outdated or unknown (CRM: ORG-1004, used: ORG-1041)"
+Sam Ortega,RevOps,account_link,BIL-505,Tessel Inc.,Confirm provisional link (used: ACC-005)
+Sam Ortega,RevOps,activity_without_account,BIL-505,Tessel Inc.,"ACT-0008: no account, matched by contact email"
+Sam Ortega,RevOps,contact_address,BIL-505,Tessel Inc.,CON-0501: email domain differs from billing and org domains
+Sam Ortega,RevOps,org_link,BIL-505,Tessel Inc.,"Confirm provisional org, CRM org id is empty (CRM: empty, used: ORG-1005)"
+Sam Ortega,RevOps,contact_on_other_account,BIL-506,Corvid Retail Group,CON-0601: same email on another live CRM account
+Sam Ortega,RevOps,contact_on_other_account,BIL-506,Corvid Retail Group,CON-0602: same email on another live CRM account
+Sam Ortega,RevOps,org_link,BIL-510,Ostrava Robotics s.r.o.,"Confirm provisional org, CRM org id is empty (CRM: empty, used: ORG-1010)"
+Sam Ortega,RevOps,contact_bounced,BIL-513,Sable Insurance,CON-1301: email bounces but contact is not marked as left
+Sam Ortega,RevOps,contact_duplicate,BIL-514,Arbor Civic,"CON-1401: same person as another contact, review the merge"
+Sam Ortega,RevOps,contact_duplicate,BIL-514,Arbor Civic,"CON-1402: same person as another contact, review the merge"
+Sam Ortega,RevOps,crm_values,BIL-520,Halcyon Travel,"Billing: 30 seats, $24000 ARR. CRM: 50 seats, $40000 ARR"
+Sam Ortega,RevOps,org_link,BIL-525,Fenwick Labs Ltd,"No matching org (CRM: empty, used: none)"

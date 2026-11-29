@@ -34,4 +34,5 @@ For most data problems, we followed the same steps: **find the problem → look 
 - **Assistant questions:** question 2 (Kestrel) passed before "Take action" was added. The other four exact prompts have not been run.
 - **Page:** it was tested in a browser with a fake Gmail: required checks, a double-click, errors and phone width. Its text comes from a new `/digest` run that I pasted. Claude prepared this page's emails and messages to other teams while building it.
 - **Final challenge:** I gave Claude a product-scoping skill and asked it to challenge the project. Claude tested edited data for 2026-11-23. It found that the page could allow an email when a customer's CRM account still had to be confirmed. It added required checks for links, and tests for them. It also shortened the README and noted that the owner's name does not control access. This edited data is not the real file for next week.
-- **Not tested:** the page with real Gmail, the full new `/digest` process in a new session, Snowflake, and installing the skill in another person's Claude.
+- **Real Gmail:** I used the page to create a draft, and it worked. The checks and errors were tested only with the fake Gmail.
+- **Not tested:** the full new `/digest` process in a new session, Snowflake, and installing the skill in another person's Claude.

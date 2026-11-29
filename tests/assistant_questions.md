@@ -90,7 +90,7 @@ These answers only apply to the original 2026-11-16 snapshot.
 
 ## Extra check: "Take action"
 
-This is separate from the five questions. **The page was tested with a fake Gmail, but not yet with real Gmail. The new `/digest` steps have not been run from start to finish in a new session.** Use a Gmail account for testing. The sample addresses end in `.example`, so do not send any drafts.
+This is separate from the five questions. **Buttons, checks and errors were tested with a fake Gmail. Creating a draft from the page also worked with real Gmail. The full list below has not been run with real Gmail. The new `/digest` steps have not been run from start to finish in a new session.** Use a Gmail account for testing. The sample addresses end in `.example`, so do not send any drafts.
 
 In a new Claude Code session that can publish pages, type:
 

@@ -1,0 +1,4 @@
+billing_customer_id,billing_customer_name,org_id,org_link_status,is_shared_org,lead_name,lead_email,last_login_date,days_since_login,login_status,same_name_as_contact
+BIL-513,Sable Insurance,ORG-1013,linked,0,Femi Adeyemi,femi.adeyemi@sableinsurance.example,2026-11-07,9,has_logged_in,0
+BIL-514,Arbor Civic,ORG-1014,linked,0,Noor Garza,noor.garza@arborcivic.example,2026-11-05,11,has_logged_in,0
+BIL-522,Juniper Row,ORG-1022,linked,0,Blake Ueda,blake.ueda@juniperrow.example,,,never_logged_in,0

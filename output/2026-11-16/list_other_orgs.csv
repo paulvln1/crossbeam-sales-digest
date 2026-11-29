@@ -1,0 +1,3 @@
+billing_customer_id,billing_customer_name,main_org_id,other_org_id,other_org_name,verification_status,is_dormant,is_crm_org_id
+BIL-503,Quillon Health,ORG-1003,ORG-1031,Quillon Marketing,pending,false,0
+BIL-504,Marlowe Analytics Ltd,ORG-1041,ORG-1004,Marlowe Analytics,failed,true,1

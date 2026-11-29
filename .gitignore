@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.DS_Store
+*.duckdb
+AI_Ops_Intern_Case_Brief.pdf
+.claude/settings.local.json

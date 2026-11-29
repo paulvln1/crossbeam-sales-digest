@@ -111,3 +111,13 @@ A renewal in 30 days or less with no other problem stays in part 2, at the top w
 3. Show the latest 5 for each customer, up to 365 days old in parts 1 and 2, and up to 60 days old in part 0.
 4. Hide the emails of CRM contacts who left, bounced or have missing data.
 5. Flag these to RevOps: links to confirm, shared accounts or orgs, other orgs, different CRM and billing values, date problems, contact problems and calls without an account. Flag to BD any outbound email from the last 30 days sent to a customer contact but logged on another account.
+
+## 10. Leads for BD
+`19_bd_leads.sql` (**Our choice**)
+
+This separate list is not part of Sam's digest.
+
+1. Show verified, non-dormant orgs with at least 1 monthly active user in the latest full month.
+2. Leave out an org if its id is on a live CRM account or it is a customer's main org. Also leave it out if its domain is in billing (any status), or in a live CRM account or its contacts. Public and Crossbeam domains are left out too.
+3. Missing domain, dormant status or latest usage is unknown, so the org is left out. A deleted CRM record does not rule out a lead.
+4. A lead shows product usage, not a wish to buy. The query finds only exact domain matches, so BD must check for other names or domains before contacting anyone.

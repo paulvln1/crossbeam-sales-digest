@@ -1,0 +1,2 @@
+org_id,org_name,org_domain,accepted_people,mau_first,mau_middle,mau_last,partners_connected,partners_with_overlaps,data_source_connected
+ORG-1030,Vantor Logistics,vantor.example,9,4,7,9,6,5,true

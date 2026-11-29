@@ -70,7 +70,7 @@ UNIQUE_IDS = {
 # Results saved as CSV. Every table is also in results.duckdb.
 EXPORTS = [
     "customer_overview", "weekly_priorities", "renewal_usage",
-    "classify_contacts", "contact_leads", "list_other_orgs",
+    "classify_contacts", "contact_leads", "list_other_orgs", "bd_leads",
 ]
 
 # Small results for the skill. With --owner, only that person's customers,

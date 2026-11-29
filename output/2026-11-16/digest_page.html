@@ -1,0 +1,339 @@
+<title>Sam Ortega Monday Digest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column. Each customer ends with its own action. */
+:root {
+  --bg: #f6f8f9; --panel: #ffffff; --fg: #17242b; --muted: #56676f; --line: #d5dee2;
+  --accent: #0b6670; --on-accent: #ffffff; --soft: #e6f1f2; --risk: #a3312a; --ok: #1f6b3f;
+  --display: "Space Grotesk", "Avenir Next", sans-serif;
+  --text: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11191d; --panel: #182327; --fg: #e6eef0; --muted: #9fb0b7; --line: #31424a;
+    --accent: #6cc5cd; --on-accent: #0c2226; --soft: #1d3338; --risk: #f0938a; --ok: #7fcf9f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11191d; --panel: #182327; --fg: #e6eef0; --muted: #9fb0b7; --line: #31424a;
+  --accent: #6cc5cd; --on-accent: #0c2226; --soft: #1d3338; --risk: #f0938a; --ok: #7fcf9f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--text); }
+main {
+  max-width: 820px; margin-inline: auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 32px;
+}
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; text-wrap: balance; font-weight: 600; }
+h1 { font-size: 30px; } h2 { font-size: 22px; } h3 { font-size: 18px; }
+ul { padding-left: 20px; }
+header, section { width: 100%; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.muted, .meta { color: var(--muted); font-size: 14px; }
+.meta { font-variant-numeric: tabular-nums; }
+.warning { color: var(--risk); font-weight: 500; }
+.first { background: var(--soft); padding: 16px; border-radius: 6px; }
+.first strong { display: block; font-family: var(--display); }
+.customer { border-top: 1px solid var(--line); padding-block: 20px; display: flex; flex-direction: column; gap: 12px; }
+.facts { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 16px; }
+.facts dt { color: var(--muted); font-size: 14px; padding-top: 1px; }
+.facts dd { min-width: 0; overflow-wrap: anywhere; }
+.action { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button { font: 500 15px/1.2 var(--text); padding: 11px 16px; border-radius: 6px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+button.main { background: var(--accent); color: var(--on-accent); }
+button[aria-disabled="true"] { cursor: progress; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+details > div { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+label { font-size: 14px; }
+label.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+label.check input { margin-top: 5px; flex: none; }
+.field { width: 100%; display: block; font: 400 15px/1.5 var(--text); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; margin-top: 4px; }
+textarea.field { min-height: 190px; resize: vertical; }
+.team { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); padding: 10px 12px; border-radius: 4px; }
+.status:empty { display: none; }
+.status { font-size: 15px; }
+.status.ok { color: var(--ok); } .status.bad { color: var(--risk); }
+.status a { color: var(--accent); margin-left: 6px; }
+.table { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; contain: inline-size; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; }
+@media (max-width: 520px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd { margin-bottom: 8px; }
+  h1 { font-size: 25px; }
+}
+</style>
+
+<main id="page"></main>
+
+<script type="application/json" id="data">{"lang": "en", "owner": "Sam Ortega", "date": "2026-11-16", "data_folder": "data", "counts": {"1": 5, "2": 7, "0": 5}, "warnings": [], "do_first": "Halcyon Travel: Sam checks the renewal quote against billing (30 seats, $24,000 ARR) before sending it, because the renewal is on 2026-11-30.", "customers": [{"id": "BIL-520", "name": "Halcyon Travel", "part": 1, "arr": 24000.0, "renewal_date": "2026-11-30", "days_to_renewal": 14, "why": ["The renewal is in 14 days.", "Billing and the CRM differ. Billing: 30 seats and $24,000 ARR. CRM: 50 seats and $40,000 ARR."], "evidence": ["On 2026-10-27, Ilse Brouwer said they downgraded to 30 seats in June. Ilse asked why the invoice is right but the renewal quote mentions 50 seats (ACT-0021).", "Seat demand is 18, so 30 seats are enough. 16 people were active in the last 30 days."], "first_action": "Sam checks the quote against billing before sending it. RevOps corrects the CRM. Sam then contacts Ilse Brouwer, who raised the question.", "not_sure": null, "team_message": {"team": "RevOps", "text": "Hi team, please check and correct the CRM values for Halcyon Travel (BIL-520, ACC-020).\n\nBilling: 30 seats, $24,000 ARR.\nCRM: 50 seats, $40,000 ARR.\n\nOn 2026-10-27, the customer said they downgraded to 30 seats in June. They asked why the renewal quote mentions 50 (ACT-0021). The renewal is on 2026-11-30. Please tell me when the CRM is corrected."}, "draft": {"to": "ilse.brouwer@halcyontravel.example", "to_name": "Ilse Brouwer", "subject": "Your Crossbeam renewal", "body": "Hi Ilse,\n\nThank you for asking about the number of seats in your renewal quote. I checked it against your billing, which shows 30 seats.\n\nWhen would be a good time to go over the renewal together?\n\nBest,\nSam", "checks": ["I checked the quote against billing.", "RevOps corrected the CRM values."]}}, {"id": "BIL-506", "name": "Corvid Retail Group", "part": 1, "arr": 72000.0, "renewal_date": "2027-06-30", "days_to_renewal": 226, "why": "Usage has stopped. Nobody has logged in for 23 days. The last login was on 2026-10-24.", "evidence": ["34 people have access, and all of them have logged in before. 28 were active in the last 30 days, but none after 2026-10-24.", "Monthly active users were stable over the last 3 full months: 27, 28, then 28.", "BD sent cold emails to Carmen Velasco and Ian Whitlock on 2026-11-10 (ACT-0010, ACT-0011). On 2026-11-12, Carmen replied that they are already a customer and asked to be taken off the list (ACT-0012).", "On 2026-10-28, Carmen talked about plans to bring co-selling to the Outdoor team, which has its own contract and budget (ACT-0009)."], "first_action": "Riley Chen in BD stops the emails to Carmen Velasco and Ian Whitlock. Once BD confirms, Sam calls Carmen to ask what changed. Carmen's request stops BD's emails. It does not stop Sam from calling about the current contract.", "not_sure": "We do not know why logins stopped. BD's emails were sent after the last login, so they came after usage stopped. Ask Carmen what changed.", "team_message": {"team": "BD", "text": "Hi Riley, Corvid Retail Group (BIL-506) is already a customer. Please stop all BD emails to Carmen Velasco and Ian Whitlock.\n\nThe emails were sent on 2026-11-10 and logged on ACC-008 (ACT-0010, ACT-0011). On 2026-11-12, Carmen asked to be taken off the list (ACT-0012).\n\nPlease tell me when the emails have stopped. I will wait for your reply before I contact Carmen."}, "draft": {"to": "carmen.velasco@corvidretail.example", "to_name": "Carmen Velasco", "subject": "Catching up", "body": "Hi Carmen,\n\nI am sorry about the recent sales email from our team. Those emails to you have now stopped.\n\nI would like to hear how things are going with Crossbeam. When would be a good time for a short call?\n\nBest,\nSam", "checks": ["BD confirmed that its emails to this customer have stopped."]}}, {"id": "BIL-502", "name": "Brightpath Learning Inc", "part": 1, "arr": 36000.0, "renewal_date": "2026-12-20", "days_to_renewal": 34, "why": ["The renewal is in 34 days.", "Usage has stopped. Nobody has logged in for 15 days. The last login was on 2026-11-01.", "Usage is falling. Monthly active users went from 11 to 7 to 4 over the last 3 full months, a 64% drop."], "evidence": ["28 people have access. 6 never logged in, 8 were active in the last 90 days and 4 in the last 30 days.", "On 2026-07-18, Gwen Ashby said the partner program was paused during a restructuring and expected usage to dip over the summer (ACT-0002).", "On 2026-10-30, Rafael Ibarra, the CFO, said they are reviewing their tools before any renewal. Rafael wants to see the value in numbers by early December (ACT-0003)."], "first_action": "Sam calls Gwen Ashby to ask what changed and whether the partner program is still paused. This must happen before Sam prepares the value conversation with Rafael Ibarra. Use real numbers and do not hide the drop.", "not_sure": "Gwen's last conversation is from July, so we do not know if the program is still paused. It may not explain the recent drop.", "team_message": null, "draft": {"to": "gwen.ashby@brightpathlearning.example", "to_name": "Gwen Ashby", "subject": "Your partner program", "body": "Hi Gwen,\n\nWhen we spoke in July, you said the partner program was paused during your restructuring. I would like to hear where things stand now.\n\nWhen would be a good time for a short call?\n\nBest,\nSam", "checks": []}}, {"id": "BIL-513", "name": "Sable Insurance", "part": 1, "arr": 30000.0, "renewal_date": "2027-03-20", "days_to_renewal": 124, "why": "There is no active contact. Every customer needs at least 2.", "evidence": ["Two emails to Dana Okafor bounced, on 2026-10-14 and 2026-10-29, because the mailbox does not exist (ACT-0015, ACT-0016). Do not use this address.", "People still use the product: 12 were active in the last 30 days, and the last login was on 2026-11-13."], "first_action": "Sam asks Femi Adeyemi who the right contact is. Femi is a lead to check: a product admin who last logged in on 2026-11-07.", "not_sure": "Femi is not a confirmed contact. Being an admin does not prove that Femi owns the partnership. We also do not know if Dana has left.", "team_message": null, "draft": {"to": "femi.adeyemi@sableinsurance.example", "to_name": "Femi Adeyemi", "subject": "Who is the right contact?", "body": "Hi Femi,\n\nI am Sam from Crossbeam. Could you tell me who the right person at Sable Insurance is for me to contact?\n\nThank you,\nSam", "checks": ["I understand that Femi Adeyemi is only a lead, and I want to ask who the right contact is."]}}, {"id": "BIL-522", "name": "Juniper Row", "part": 1, "arr": 7500.0, "renewal_date": "2027-01-05", "days_to_renewal": 50, "why": ["The renewal is in 50 days.", "Nobody has ever logged in, and the org is 314 days old.", "There is only 1 active contact. Every customer needs at least 2."], "evidence": ["5 people have access, and none of them has ever logged in. No partner or data source is connected.", "On 2026-01-05, Eva Sorensen wrote that the team would start after its busy season (ACT-0023). This is the latest email or call we have."], "first_action": "Sam offers Eva Sorensen a launch session and agrees on a date. During that conversation, Sam asks Eva to introduce a second person and checks whether Blake Ueda is the right one.", "not_sure": "Blake Ueda is a lead to check: a product admin who has never logged in. Blake is not a confirmed contact. We do not know if the team's plans have changed since January.", "team_message": null, "draft": {"to": "eva.sorensen@juniperrow.example", "to_name": "Eva Sorensen", "subject": "Getting your team started with Crossbeam", "body": "Hi Eva,\n\nIn January, you said your team would get started after your busy season. I would be happy to run a launch session for your team.\n\nWhat date would work for you?\n\nBest,\nSam", "checks": []}}, {"id": "BIL-501", "name": "Halvorsen Freight AS", "part": 2, "arr": 48000.0, "renewal_date": "2027-03-01", "days_to_renewal": 105, "why": "More seats are needed: 25 are needed and 20 were bought, so 5 are missing. If seats were taken back from people inactive for 90 days, 2 would still be missing. 5 people are waiting. The rough estimate is $12,000 in extra ARR. This is not a quote or a forecast.", "evidence": "On 2026-11-04, Hanne Solberg said two new partner managers start in December and asked how to add seats during the contract (ACT-0001).", "first_action": "Sam asks Hanne Solberg who still needs a seat, before preparing a quote.", "not_sure": "We do not know if the two new partner managers are already among the 5 people waiting.", "team_message": null, "draft": {"to": "hanne.solberg@halvorsenfreight.example", "to_name": "Hanne Solberg", "subject": "Who needs a Crossbeam seat?", "body": "Hi Hanne,\n\nWhen we spoke on 4 November, you said two new partner managers start in December, and you asked how to add seats.\n\nCould you send me the names of everyone who still needs a seat, including the new partner managers if they do?\n\nThank you,\nSam", "checks": []}}, {"id": "BIL-511", "name": "Kestrel Payments", "part": 2, "arr": 42000.0, "renewal_date": "2027-08-01", "days_to_renewal": 258, "why": "More seats are needed: 32 are needed and 25 were bought, so 7 are missing. The total was 34 before we excluded 1 internal account and 1 automated account. If seats were taken back from people inactive for 90 days, 4 would still be missing. 10 people are waiting. The rough estimate is $11,760 in extra ARR. This is not a quote or a forecast.", "evidence": "On 2026-11-06, Lucia Ferrante said several reps are waiting for access. Lucia thought they still had seats left (ACT-0014).", "first_action": "Sam asks Lucia Ferrante who still needs a seat. Before sending any quote, Sam also checks whether the 2 excluded accounts use seats.", "not_sure": "We do not know if the 2 excluded accounts use seats. Sam can ask Lucia who needs a seat before this is checked.", "team_message": null, "draft": {"to": "lucia.ferrante@kestrelpay.example", "to_name": "Lucia Ferrante", "subject": "Who needs a Crossbeam seat?", "body": "Hi Lucia,\n\nWhen we spoke on 6 November, you said several reps were waiting for access.\n\nCould you send me the names of everyone who still needs a seat?\n\nThank you,\nSam", "checks": []}}, {"id": "BIL-515", "name": "Gantry Cloud", "part": 2, "arr": 28000.0, "renewal_date": "2027-05-31", "days_to_renewal": 196, "why": "No data source is connected. 9 partners are connected, but none has overlaps.", "evidence": "On 2026-10-24, Hugo Brandt was frustrated because they connected nine partners and see nothing. Hugo wants to add more (ACT-0019).", "first_action": "Sam offers to help Hugo Brandt connect a data source before they add more partners.", "not_sure": null, "team_message": null, "draft": {"to": "hugo.brandt@gantrycloud.example", "to_name": "Hugo Brandt", "subject": "Help connecting a data source", "body": "Hi Hugo,\n\nWhen we spoke on 24 October, you said you had connected nine partners but could not see anything, and that you wanted to add more.\n\nI would like to help your team connect a data source before you add more partners. When would be a good time for a short session?\n\nBest,\nSam", "checks": []}}, {"id": "BIL-514", "name": "Arbor Civic", "part": 2, "arr": 10000.0, "renewal_date": "2027-02-28", "days_to_renewal": 104, "why": "There is only 1 active contact. Every customer needs at least 2. The two records for Priya Nair (CON-1401, CON-1402) are for the same person.", "evidence": "On 2026-11-02, Priya was the only person driving the program and asked for help getting sales leadership involved (ACT-0017). On 2026-10-19, no one else from Arbor joined the report review (ACT-0018).", "first_action": "Sam asks Priya Nair to introduce someone from sales leadership, and checks with Priya whether Noor Garza is also a good contact.", "not_sure": "Noor Garza is a lead to check: a product admin who last logged in on 2026-11-05. Noor is not a confirmed contact.", "team_message": null, "draft": {"to": "priya.nair@arborcivic.example", "to_name": "Priya Nair", "subject": "Getting sales leadership involved", "body": "Hi Priya,\n\nWhen we spoke on 2 November, you asked for help getting sales leadership involved in the partner program.\n\nCould you introduce me to the person on that team you would like to involve?\n\nThank you,\nSam", "checks": []}}, {"id": "BIL-525", "name": "Fenwick Labs Ltd", "part": 2, "arr": 9600.0, "renewal_date": "2027-10-01", "days_to_renewal": 319, "why": "No org is linked, 46 days after the contract started. Seat demand, usage, partners and data source are unknown. Unknown does not mean zero.", "evidence": "On 2026-09-30, the contract was signed for 8 seats from 1 October. Iris Moreau will be the admin, and the kickoff still had to be booked once the team was set up (ACT-0024).", "first_action": "RevOps checks whether an org already exists. If it does not, Sam books the kickoff with Iris Moreau.", "not_sure": "An org may already exist under another name or domain. We do not know if the team is set up.", "team_message": {"team": "RevOps", "text": "Hi team, please check whether Fenwick Labs Ltd (BIL-525, ACC-025) already has an org.\n\nThe CRM org id is empty, and we found no matching org. The contract started 46 days before 2026-11-16.\n\nIf an org exists, please check it and correct the link. If not, please tell me so I can book the kickoff."}, "draft": {"to": "iris.moreau@fenwicklabs.example", "to_name": "Iris Moreau", "subject": "Booking your Crossbeam kickoff", "body": "Hi Iris,\n\nI would like to book your Crossbeam kickoff. When would be a good time for you and your team?\n\nBest,\nSam", "checks": ["RevOps checked, and this customer has no org yet."]}}, {"id": "BIL-507", "name": "Corvid Outdoor LLC", "part": 2, "arr": 9000.0, "renewal_date": "2027-01-31", "days_to_renewal": 76, "why": "The renewal is in 76 days. There is no other alert.", "evidence": "All 4 people with access were active in the last 30 days. Seat demand is 4, and 5 seats were bought.", "first_action": "Sam prepares the renewal as usual with Petra Lind.", "not_sure": null, "team_message": null, "draft": {"to": "petra.lind@corvidoutdoor.example", "to_name": "Petra Lind", "subject": "Your Crossbeam renewal", "body": "Hi Petra,\n\nYour Crossbeam renewal is coming up on 31 January 2027. When would be a good time to talk about it?\n\nBest,\nSam", "checks": []}}, {"id": "BIL-518", "name": "Pinecrest Dental Group", "part": 2, "arr": 8000.0, "renewal_date": "2027-07-01", "days_to_renewal": 227, "why": "The product data shows no connected data source. 3 partners are connected, but none has overlaps.", "evidence": "On 2026-10-11, Ruth Calloway said they had connected their CRM the month before and that their three partners were set up (ACT-0020). The product data shows no connected data source.", "first_action": "Support checks the CRM connection before Sam contacts Ruth Calloway.", "not_sure": "What Ruth said and the product data do not match. Support needs to check. The result could change what Sam should say, so there is no customer email yet.", "team_message": {"team": "Support", "text": "Hi team, please check the CRM connection for Pinecrest Dental Group (BIL-518, ORG-1018).\n\nOn 2026-10-11, Ruth Calloway said they had connected their CRM the month before and that their three partners were set up (ACT-0020). The product data shows 3 connected partners, no overlaps and no connected data source.\n\nPlease tell me what you find. I will wait for your reply before I contact the customer about this."}, "draft": null}], "usage": [{"name": "Halcyon Travel", "note": "Usage is steady, so it is not a concern for this renewal. The seats and amount in the quote need checking first.", "accepted_people": "18", "people_never_logged_in": "0", "active_people_30d": "16", "mau_first": "16", "mau_middle": "16", "mau_last": "16", "last_login_date": "2026-11-16", "partners_connected": "10", "partners_with_overlaps": "9", "data_source_connected": "true"}, {"name": "Brightpath Learning Inc", "note": "The drop and the stop in logins are warning signs before the renewal, so Sam needs to understand what changed and show the CFO the real numbers.", "accepted_people": "28", "people_never_logged_in": "6", "active_people_30d": "4", "mau_first": "11", "mau_middle": "7", "mau_last": "4", "last_login_date": "2026-11-01", "partners_connected": "3", "partners_with_overlaps": "2", "data_source_connected": "true"}, {"name": "Juniper Row", "note": "Nobody has started using the product, so the team needs a launch session before the renewal conversation.", "accepted_people": "5", "people_never_logged_in": "5", "active_people_30d": "0", "mau_first": "0", "mau_middle": "0", "mau_last": "0", "last_login_date": "", "partners_connected": "0", "partners_with_overlaps": "0", "data_source_connected": "false"}, {"name": "Corvid Outdoor LLC", "note": "All 4 people with access were active in the last 30 days, so Sam can prepare the renewal as usual.", "accepted_people": "4", "people_never_logged_in": "0", "active_people_30d": "4", "mau_first": "3", "mau_middle": "4", "mau_last": "4", "last_login_date": "2026-11-12", "partners_connected": "3", "partners_with_overlaps": "2", "data_source_connected": "true"}], "pass_on": [{"team": "RevOps", "items": ["CRM values: Halcyon Travel (BIL-520) has 30 seats and $24,000 ARR in billing, but 50 seats and $40,000 ARR in the CRM.", "Missing org: Fenwick Labs Ltd (BIL-525, ACC-025) has no org id in the CRM, and we found no matching org.", "Links to confirm: Marlowe Analytics Ltd (BIL-504) has ORG-1004 in the CRM, but we used ORG-1041. For Tessel Inc. (BIL-505), we used ACC-005 and ORG-1005, and the CRM org id is empty. For Ostrava Robotics s.r.o. (BIL-510), we used ORG-1010, and the CRM org id is empty.", "Other org: find the owner of ORG-1031 (pending), which is on the same domain as Quillon Health (BIL-503). On 2026-10-02, Lena Fairbanks said the marketing team had started its own workspace and was not sure who owns it (ACT-0004). Check whether this is the same org.", "Contacts: for Sable Insurance (BIL-513), CON-1301 bounces but is not marked as left. For Arbor Civic (BIL-514), CON-1401 and CON-1402 are the same person, so review the merge. For Tessel Inc. (BIL-505), CON-0501 has an email domain that differs from the billing and org domains. For Corvid Retail Group (BIL-506), the emails of CON-0601 and CON-0602 are also on another live CRM account.", "Call without an account: ACT-0008 was matched to Tessel Inc. (BIL-505) by the contact's email."]}, {"team": "BD", "items": ["Corvid Retail Group (BIL-506): stop Riley Chen's emails to customer contacts Carmen Velasco and Ian Whitlock. They are logged on ACC-008 (ACT-0010, ACT-0011). Carmen asked to be taken off the list (ACT-0012)."]}, {"team": "Support", "items": ["Pinecrest Dental Group (BIL-518, ORG-1018): the customer says their CRM is connected (ACT-0020), but the product data shows no connected data source."]}], "also": ["Tessel Inc. (BIL-505): on 2026-10-08, Ama Owusu asked why their success manager never reaches out, and was interested in the partner attribution report (ACT-0008). Account and org: link to confirm.", "Ostrava Robotics s.r.o. (BIL-510): on 2026-10-15, the customer asked for help mapping two new resellers (ACT-0013). Org: link to confirm."]}</script>
+<script>
+(function () {
+  "use strict";
+  var data = JSON.parse(document.getElementById("data").textContent);
+  var TEXT = {
+    en: {
+      title: "Monday digest", folder: "Data folder", part1: "Part 1: Real risks", part2: "Part 2: Less urgent",
+      none: "No customers", noAlert: "no alert", first: "Do this first", why: "Why", evidence: "Evidence",
+      action: "First action", unsure: "Not sure", renews: "renews", days: "days left", overdue: "days overdue",
+      unknown: "unknown", never: "Never", yes: "Yes", no: "No", usage: "App usage for renewals", pass: "Pass on",
+      also: "Also worth knowing", alsoNote: "These points do not change the ranking.",
+      usageNote: "Monthly active users may include accounts we exclude, so do not compare them with the people counts.",
+      cols: ["Customer", "People with access", "Never logged in", "Active in 30 days", "Monthly active users", "Last login", "Partners", "With overlaps", "Data source"],
+      read: "Read or edit the email", to: "To", subject: "Subject", body: "Email",
+      before: "Check this before creating a customer draft", create: "Take action: create Gmail draft",
+      again: "Create another draft", working: "Creating the draft…", copy: "Copy email",
+      copyTeam: "Copy message to", teamTitle: "Message to", copied: "Copied", copyFail: "Copy did not work. Select the text and copy it.",
+      need: "Tick every check first.", empty: "Add a subject and an email text.",
+      done: "Draft created, not sent. Check the Gmail account, recipient and text before sending it.",
+      earlier: "A draft was already created from this page. Check Gmail before making another.",
+      open: "Open in Gmail", off: "Gmail is not available in this view. Open the page in Claude with Gmail connected, or copy the email.",
+      maybe: "We cannot tell if the draft was created. Check your Gmail drafts before trying again.",
+      reauth: "Reconnect Gmail in Claude's connector settings, then try again.",
+      connect: "Connect Gmail in Claude's connector settings, then try again.",
+      choose: "Choose which Gmail connection to use when Claude asks, then try again.",
+      allow: "Gmail access was not allowed for this page. Nothing was created. Allow it in the page's permissions, then try again.",
+      blocked: "Your organization does not allow this action. Copy the email instead.",
+      failed: "Gmail reported an error. Check your drafts before trying again.",
+      bad: "The page could not ask Gmail to create this draft. Copy the email instead.",
+      draftOnly: "Each Gmail button creates a draft in the account connected to Claude. This page cannot send or read emails."
+    },
+    fr: {
+      title: "Digest du lundi", folder: "Dossier de données", part1: "Partie 1 : vrais risques", part2: "Partie 2 : moins urgent",
+      none: "Aucun client", noAlert: "sans alerte", first: "À faire en premier", why: "Pourquoi", evidence: "Preuves",
+      action: "Première action", unsure: "À vérifier", renews: "renouvellement", days: "jours restants", overdue: "jours de retard",
+      unknown: "inconnu", never: "Jamais", yes: "Oui", no: "Non", usage: "Usage de l'app pour les renouvellements", pass: "À transmettre",
+      also: "Bon à savoir", alsoNote: "Ces points ne changent pas le classement.",
+      usageNote: "Les utilisateurs actifs par mois peuvent inclure des comptes exclus : ne les comparez pas au nombre de personnes.",
+      cols: ["Client", "Personnes avec accès", "Jamais connectées", "Actives sur 30 jours", "Actifs par mois", "Dernière connexion", "Partenaires", "Avec comptes en commun", "Source de données"],
+      read: "Lire ou modifier l'email", to: "À", subject: "Objet", body: "Email",
+      before: "À vérifier avant de créer un brouillon pour le client", create: "Agir : créer le brouillon Gmail",
+      again: "Créer un autre brouillon", working: "Création du brouillon…", copy: "Copier l'email",
+      copyTeam: "Copier le message pour", teamTitle: "Message pour", copied: "Copié", copyFail: "La copie n'a pas marché. Sélectionnez le texte et copiez-le.",
+      need: "Cochez d'abord toutes les vérifications.", empty: "Ajoutez un objet et un texte.",
+      done: "Brouillon créé, pas envoyé. Vérifiez le compte Gmail, le destinataire et le texte avant l'envoi.",
+      earlier: "Un brouillon a déjà été créé depuis cette page. Vérifiez Gmail avant d'en créer un autre.",
+      open: "Ouvrir dans Gmail", off: "Gmail n'est pas disponible ici. Ouvrez la page dans Claude avec Gmail connecté, ou copiez l'email.",
+      maybe: "Impossible de savoir si le brouillon a été créé. Vérifiez vos brouillons Gmail avant de réessayer.",
+      reauth: "Reconnectez Gmail dans les réglages des connecteurs de Claude, puis réessayez.",
+      connect: "Connectez Gmail dans les réglages des connecteurs de Claude, puis réessayez.",
+      choose: "Choisissez le compte Gmail quand Claude le demande, puis réessayez.",
+      allow: "L'accès à Gmail n'a pas été autorisé pour cette page. Rien n'a été créé. Autorisez-le dans les permissions de la page, puis réessayez.",
+      blocked: "Votre organisation n'autorise pas cette action. Copiez plutôt l'email.",
+      failed: "Gmail a signalé une erreur. Vérifiez vos brouillons avant de réessayer.",
+      bad: "La page n'a pas pu demander ce brouillon à Gmail. Copiez plutôt l'email.",
+      draftOnly: "Chaque bouton Gmail crée un brouillon dans le compte connecté à Claude. Cette page ne peut ni envoyer ni lire d'emails."
+    }
+  };
+  var t = TEXT[data.lang];
+  document.documentElement.lang = data.lang;
+
+  // "use" resolves null when this view cannot reach connectors.
+  var gmail = window.claude && window.claude.use
+    ? window.claude.use("mcp").catch(function () { return null; })
+    : Promise.resolve(null);
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+  function add(parent) {
+    for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+    return parent;
+  }
+  function button(text, main) {
+    var node = el("button", main ? "main" : "", text);
+    node.type = "button";
+    return node;
+  }
+  function list(items) {
+    var node = el("ul");
+    items.forEach(function (item) { node.appendChild(el("li", "", item)); });
+    return node;
+  }
+  function value(x) { return x === "" || x === null || x === undefined ? t.unknown : x; }
+  function say(status, kind, text) { status.className = "status " + kind; status.textContent = text; }
+
+  function copy(text, status) {
+    var done = function () { say(status, "ok", t.copied); };
+    var fail = function () { say(status, "bad", t.copyFail); };
+    try { navigator.clipboard.writeText(text).then(done, fail); } catch (error) { fail(); }
+  }
+  function errorText(error) {
+    switch (error && error.code) {
+      case "needs_reauth": return t.reauth;
+      case "server_not_connected": case "server_not_found": return t.connect;
+      case "selection_required": return t.choose;
+      case "not_in_manifest": case "approval_required": case "consent_required": return t.allow;
+      case "blocked_by_policy": return t.blocked;
+      case "tool_error": return t.failed;
+      case "not_granted": case "capability_disabled": case "capability_removed": return t.off;
+      case "bad_request": case "transform_error": case "self_only": return t.bad;
+      default: return t.maybe;
+    }
+  }
+  function storageKey(c) { return "draft:" + data.owner + ":" + data.date + ":" + c.id; }
+  function wasCreated(c) { try { return localStorage.getItem(storageKey(c)) === "1"; } catch (error) { return false; } }
+  function remember(c) { try { localStorage.setItem(storageKey(c), "1"); } catch (error) { /* optional */ } }
+
+  function field(c, name, label, node, content) {
+    var wrap = el("label", "", label);
+    node.className = "field";
+    node.id = name + "-" + c.id;
+    node.value = content;
+    return add(wrap, node);
+  }
+
+  function actionBox(c) {
+    var box = el("div", "action");
+    var status = el("div", "status");
+    status.setAttribute("role", "status");
+
+    if (c.team_message) {
+      var message = c.team_message;
+      var copyTeam = button(t.copyTeam + " " + message.team, !c.draft);
+      var teamStatus = el("div", "status");
+      teamStatus.setAttribute("role", "status");
+      copyTeam.addEventListener("click", function () { copy(message.text, teamStatus); });
+      add(box, el("strong", "", t.teamTitle + " " + message.team), el("div", "team", message.text),
+        add(el("div", "row"), copyTeam), teamStatus);
+    }
+    if (!c.draft) return box;
+
+    var d = c.draft, boxes = [];
+    if (d.checks.length) {
+      add(box, el("strong", "", t.before));
+      d.checks.forEach(function (text, i) {
+        var input = el("input");
+        input.type = "checkbox";
+        input.id = "check-" + c.id + "-" + i;
+        boxes.push(input);
+        box.appendChild(add(el("label", "check"), input, el("span", "", text)));
+      });
+    }
+
+    var subject = el("input"), body = el("textarea");
+    subject.type = "text";
+    var details = add(el("details"), el("summary", "", t.read), add(el("div"),
+      el("div", "", t.to + ": " + d.to_name + " <" + d.to + ">"),
+      field(c, "subject", t.subject, subject, d.subject),
+      field(c, "body", t.body, body, d.body)));
+
+    var create = button(wasCreated(c) ? t.again : t.create, true);
+    create.id = "create-" + c.id;
+    var copyEmail = button(t.copy, false);
+    var busy = false;
+    if (wasCreated(c)) say(status, "", t.earlier);
+
+    function allChecked() { return boxes.every(function (b) { return b.checked; }); }
+    copyEmail.addEventListener("click", function () {
+      if (!allChecked()) return say(status, "bad", t.need);
+      copy(t.to + ": " + d.to + "\n" + t.subject + ": " + subject.value + "\n\n" + body.value, status);
+    });
+    create.addEventListener("click", async function () {
+      if (busy) return;
+      if (!allChecked()) return say(status, "bad", t.need);
+      if (!subject.value.trim() || !body.value.trim()) return say(status, "bad", t.empty);
+      busy = true;
+      create.setAttribute("aria-disabled", "true");
+      say(status, "", t.working);
+      try {
+        var mcp = await gmail;
+        if (!mcp) return say(status, "bad", t.off);
+        // One call per click, and no automatic retry: a retry could create two drafts.
+        var result = await mcp.callTool("Gmail", "create_draft",
+          { to: [d.to], subject: subject.value.trim(), body: body.value.trim() }, { cache: false });
+        remember(c);
+        create.textContent = t.again;
+        say(status, "ok", t.done);
+        var url = result && result.payload && result.payload.viewUrl;
+        if (typeof url === "string" && url.indexOf("https://mail.google.com/") === 0) {
+          var link = el("a", "", t.open);
+          link.href = url;
+          status.appendChild(link);
+        }
+      } catch (error) {
+        say(status, "bad", errorText(error));
+      } finally {
+        busy = false;
+        create.removeAttribute("aria-disabled");
+      }
+    });
+    return add(box, details, add(el("div", "row"), create, copyEmail), status);
+  }
+
+  function fact(dl, label, content) {
+    if (!content || (Array.isArray(content) && !content.length)) return;
+    var dd = el("dd");
+    if (Array.isArray(content)) dd.appendChild(list(content)); else dd.textContent = content;
+    add(dl, el("dt", "", label), dd);
+  }
+  function customer(c, rank) {
+    var article = el("article", "customer");
+    var meta = [c.arr === null ? "ARR: " + t.unknown : "$" + Math.round(c.arr).toLocaleString("en-US") + " ARR"];
+    if (!c.renewal_date || c.days_to_renewal === null) meta.push(t.renews + ": " + t.unknown);
+    else meta.push(t.renews + " " + c.renewal_date + " (" + Math.abs(c.days_to_renewal) + " " +
+      (c.days_to_renewal < 0 ? t.overdue : t.days) + ")");
+    var dl = el("dl", "facts");
+    fact(dl, t.why, c.why);
+    fact(dl, t.evidence, c.evidence);
+    fact(dl, t.action, c.first_action);
+    fact(dl, t.unsure, c.not_sure);
+    return add(article, el("h3", "", rank + ". " + c.name), el("p", "meta", meta.join(" · ")), dl, actionBox(c));
+  }
+
+  var page = document.getElementById("page");
+  var header = add(el("header"), el("h1", "", t.title + ": " + data.owner),
+    el("p", "meta", data.date + " · " + t.folder + ": " + data.data_folder),
+    el("p", "", t.part1 + ": " + data.counts["1"] + " · " + t.part2 + ": " + data.counts["2"] + " · " + data.counts["0"] + " " + t.noAlert));
+  data.warnings.forEach(function (w) { header.appendChild(el("p", "warning", w)); });
+  add(header, add(el("div", "first"), el("strong", "", t.first), el("span", "", data.do_first)),
+    el("p", "muted", t.draftOnly));
+  page.appendChild(header);
+
+  [[1, t.part1], [2, t.part2]].forEach(function (part) {
+    var section = add(el("section"), el("h2", "", part[1]));
+    var rows = data.customers.filter(function (c) { return c.part === part[0]; });
+    if (!rows.length) section.appendChild(el("p", "muted", t.none));
+    rows.forEach(function (c, i) { section.appendChild(customer(c, i + 1)); });
+    page.appendChild(section);
+  });
+
+  if (data.usage.length) {
+    var table = el("table"), head = el("tr"), tbody = el("tbody");
+    t.cols.forEach(function (name) { var th = el("th", "", name); th.scope = "col"; head.appendChild(th); });
+    data.usage.forEach(function (u) {
+      var row = el("tr");
+      var source = u.data_source_connected === "true" ? t.yes : u.data_source_connected === "false" ? t.no : t.unknown;
+      var login = u.last_login_date ||
+        (u.accepted_people !== "" && u.accepted_people === u.people_never_logged_in ? t.never : t.unknown);
+      [u.name, value(u.accepted_people), value(u.people_never_logged_in), value(u.active_people_30d),
+        [u.mau_first, u.mau_middle, u.mau_last].map(value).join(" → "), login,
+        value(u.partners_connected), value(u.partners_with_overlaps), source
+      ].forEach(function (cell) { row.appendChild(el("td", "", cell)); });
+      tbody.appendChild(row);
+    });
+    add(table, add(el("thead"), head), tbody);
+    page.appendChild(add(el("section"), el("h2", "", t.usage), add(el("div", "table"), table),
+      el("p", "muted", t.usageNote), list(data.usage.map(function (u) { return u.name + ": " + u.note; }))));
+  }
+  if (data.pass_on.length) {
+    var pass = add(el("section"), el("h2", "", t.pass));
+    data.pass_on.forEach(function (group) { add(pass, el("h3", "", group.team), list(group.items)); });
+    page.appendChild(pass);
+  }
+  if (data.also.length) {
+    page.appendChild(add(el("section"), el("h2", "", t.also), el("p", "muted", t.alsoNote), list(data.also)));
+  }
+})();
+</script>

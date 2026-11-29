@@ -1,0 +1,339 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column. Each customer ends with its own action. */
+:root {
+  --bg: #f6f8f9; --panel: #ffffff; --fg: #17242b; --muted: #56676f; --line: #d5dee2;
+  --accent: #0b6670; --on-accent: #ffffff; --soft: #e6f1f2; --risk: #a3312a; --ok: #1f6b3f;
+  --display: "Space Grotesk", "Avenir Next", sans-serif;
+  --text: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11191d; --panel: #182327; --fg: #e6eef0; --muted: #9fb0b7; --line: #31424a;
+    --accent: #6cc5cd; --on-accent: #0c2226; --soft: #1d3338; --risk: #f0938a; --ok: #7fcf9f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11191d; --panel: #182327; --fg: #e6eef0; --muted: #9fb0b7; --line: #31424a;
+  --accent: #6cc5cd; --on-accent: #0c2226; --soft: #1d3338; --risk: #f0938a; --ok: #7fcf9f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--text); }
+main {
+  max-width: 820px; margin-inline: auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 32px;
+}
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; text-wrap: balance; font-weight: 600; }
+h1 { font-size: 30px; } h2 { font-size: 22px; } h3 { font-size: 18px; }
+ul { padding-left: 20px; }
+header, section { width: 100%; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.muted, .meta { color: var(--muted); font-size: 14px; }
+.meta { font-variant-numeric: tabular-nums; }
+.warning { color: var(--risk); font-weight: 500; }
+.first { background: var(--soft); padding: 16px; border-radius: 6px; }
+.first strong { display: block; font-family: var(--display); }
+.customer { border-top: 1px solid var(--line); padding-block: 20px; display: flex; flex-direction: column; gap: 12px; }
+.facts { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 16px; }
+.facts dt { color: var(--muted); font-size: 14px; padding-top: 1px; }
+.facts dd { min-width: 0; overflow-wrap: anywhere; }
+.action { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button { font: 500 15px/1.2 var(--text); padding: 11px 16px; border-radius: 6px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+button.main { background: var(--accent); color: var(--on-accent); }
+button[aria-disabled="true"] { cursor: progress; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+details > div { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+label { font-size: 14px; }
+label.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+label.check input { margin-top: 5px; flex: none; }
+.field { width: 100%; display: block; font: 400 15px/1.5 var(--text); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; margin-top: 4px; }
+textarea.field { min-height: 190px; resize: vertical; }
+.team { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); padding: 10px 12px; border-radius: 4px; }
+.status:empty { display: none; }
+.status { font-size: 15px; }
+.status.ok { color: var(--ok); } .status.bad { color: var(--risk); }
+.status a { color: var(--accent); margin-left: 6px; }
+.table { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; contain: inline-size; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; }
+@media (max-width: 520px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd { margin-bottom: 8px; }
+  h1 { font-size: 25px; }
+}
+</style>
+
+<main id="page"></main>
+
+<script type="application/json" id="data">__DIGEST_DATA__</script>
+<script>
+(function () {
+  "use strict";
+  var data = JSON.parse(document.getElementById("data").textContent);
+  var TEXT = {
+    en: {
+      title: "Monday digest", folder: "Data folder", part1: "Part 1: Real risks", part2: "Part 2: Less urgent",
+      none: "No customers", noAlert: "no alert", first: "Do this first", why: "Why", evidence: "Evidence",
+      action: "First action", unsure: "Not sure", renews: "renews", days: "days left", overdue: "days overdue",
+      unknown: "unknown", never: "Never", yes: "Yes", no: "No", usage: "App usage for renewals", pass: "Pass on",
+      also: "Also worth knowing", alsoNote: "These points do not change the ranking.",
+      usageNote: "Monthly active users may include accounts we exclude, so do not compare them with the people counts.",
+      cols: ["Customer", "People with access", "Never logged in", "Active in 30 days", "Monthly active users", "Last login", "Partners", "With overlaps", "Data source"],
+      read: "Read or edit the email", to: "To", subject: "Subject", body: "Email",
+      before: "Check this before creating a customer draft", create: "Take action: create Gmail draft",
+      again: "Create another draft", working: "Creating the draft…", copy: "Copy email",
+      copyTeam: "Copy message to", teamTitle: "Message to", copied: "Copied", copyFail: "Copy did not work. Select the text and copy it.",
+      need: "Tick every check first.", empty: "Add a subject and an email text.",
+      done: "Draft created, not sent. Check the Gmail account, recipient and text before sending it.",
+      earlier: "A draft was already created from this page. Check Gmail before making another.",
+      open: "Open in Gmail", off: "Gmail is not available in this view. Open the page in Claude with Gmail connected, or copy the email.",
+      maybe: "We cannot tell if the draft was created. Check your Gmail drafts before trying again.",
+      reauth: "Reconnect Gmail in Claude's connector settings, then try again.",
+      connect: "Connect Gmail in Claude's connector settings, then try again.",
+      choose: "Choose which Gmail connection to use when Claude asks, then try again.",
+      allow: "Gmail access was not allowed for this page. Nothing was created. Allow it in the page's permissions, then try again.",
+      blocked: "Your organization does not allow this action. Copy the email instead.",
+      failed: "Gmail reported an error. Check your drafts before trying again.",
+      bad: "The page could not ask Gmail to create this draft. Copy the email instead.",
+      draftOnly: "Each Gmail button creates a draft in the account connected to Claude. This page cannot send or read emails."
+    },
+    fr: {
+      title: "Digest du lundi", folder: "Dossier de données", part1: "Partie 1 : vrais risques", part2: "Partie 2 : moins urgent",
+      none: "Aucun client", noAlert: "sans alerte", first: "À faire en premier", why: "Pourquoi", evidence: "Preuves",
+      action: "Première action", unsure: "À vérifier", renews: "renouvellement", days: "jours restants", overdue: "jours de retard",
+      unknown: "inconnu", never: "Jamais", yes: "Oui", no: "Non", usage: "Usage de l'app pour les renouvellements", pass: "À transmettre",
+      also: "Bon à savoir", alsoNote: "Ces points ne changent pas le classement.",
+      usageNote: "Les utilisateurs actifs par mois peuvent inclure des comptes exclus : ne les comparez pas au nombre de personnes.",
+      cols: ["Client", "Personnes avec accès", "Jamais connectées", "Actives sur 30 jours", "Actifs par mois", "Dernière connexion", "Partenaires", "Avec comptes en commun", "Source de données"],
+      read: "Lire ou modifier l'email", to: "À", subject: "Objet", body: "Email",
+      before: "À vérifier avant de créer un brouillon pour le client", create: "Agir : créer le brouillon Gmail",
+      again: "Créer un autre brouillon", working: "Création du brouillon…", copy: "Copier l'email",
+      copyTeam: "Copier le message pour", teamTitle: "Message pour", copied: "Copié", copyFail: "La copie n'a pas marché. Sélectionnez le texte et copiez-le.",
+      need: "Cochez d'abord toutes les vérifications.", empty: "Ajoutez un objet et un texte.",
+      done: "Brouillon créé, pas envoyé. Vérifiez le compte Gmail, le destinataire et le texte avant l'envoi.",
+      earlier: "Un brouillon a déjà été créé depuis cette page. Vérifiez Gmail avant d'en créer un autre.",
+      open: "Ouvrir dans Gmail", off: "Gmail n'est pas disponible ici. Ouvrez la page dans Claude avec Gmail connecté, ou copiez l'email.",
+      maybe: "Impossible de savoir si le brouillon a été créé. Vérifiez vos brouillons Gmail avant de réessayer.",
+      reauth: "Reconnectez Gmail dans les réglages des connecteurs de Claude, puis réessayez.",
+      connect: "Connectez Gmail dans les réglages des connecteurs de Claude, puis réessayez.",
+      choose: "Choisissez le compte Gmail quand Claude le demande, puis réessayez.",
+      allow: "L'accès à Gmail n'a pas été autorisé pour cette page. Rien n'a été créé. Autorisez-le dans les permissions de la page, puis réessayez.",
+      blocked: "Votre organisation n'autorise pas cette action. Copiez plutôt l'email.",
+      failed: "Gmail a signalé une erreur. Vérifiez vos brouillons avant de réessayer.",
+      bad: "La page n'a pas pu demander ce brouillon à Gmail. Copiez plutôt l'email.",
+      draftOnly: "Chaque bouton Gmail crée un brouillon dans le compte connecté à Claude. Cette page ne peut ni envoyer ni lire d'emails."
+    }
+  };
+  var t = TEXT[data.lang];
+  document.documentElement.lang = data.lang;
+
+  // "use" resolves null when this view cannot reach connectors.
+  var gmail = window.claude && window.claude.use
+    ? window.claude.use("mcp").catch(function () { return null; })
+    : Promise.resolve(null);
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+  function add(parent) {
+    for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+    return parent;
+  }
+  function button(text, main) {
+    var node = el("button", main ? "main" : "", text);
+    node.type = "button";
+    return node;
+  }
+  function list(items) {
+    var node = el("ul");
+    items.forEach(function (item) { node.appendChild(el("li", "", item)); });
+    return node;
+  }
+  function value(x) { return x === "" || x === null || x === undefined ? t.unknown : x; }
+  function say(status, kind, text) { status.className = "status " + kind; status.textContent = text; }
+
+  function copy(text, status) {
+    var done = function () { say(status, "ok", t.copied); };
+    var fail = function () { say(status, "bad", t.copyFail); };
+    try { navigator.clipboard.writeText(text).then(done, fail); } catch (error) { fail(); }
+  }
+  function errorText(error) {
+    switch (error && error.code) {
+      case "needs_reauth": return t.reauth;
+      case "server_not_connected": case "server_not_found": return t.connect;
+      case "selection_required": return t.choose;
+      case "not_in_manifest": case "approval_required": case "consent_required": return t.allow;
+      case "blocked_by_policy": return t.blocked;
+      case "tool_error": return t.failed;
+      case "not_granted": case "capability_disabled": case "capability_removed": return t.off;
+      case "bad_request": case "transform_error": case "self_only": return t.bad;
+      default: return t.maybe;
+    }
+  }
+  function storageKey(c) { return "draft:" + data.owner + ":" + data.date + ":" + c.id; }
+  function wasCreated(c) { try { return localStorage.getItem(storageKey(c)) === "1"; } catch (error) { return false; } }
+  function remember(c) { try { localStorage.setItem(storageKey(c), "1"); } catch (error) { /* optional */ } }
+
+  function field(c, name, label, node, content) {
+    var wrap = el("label", "", label);
+    node.className = "field";
+    node.id = name + "-" + c.id;
+    node.value = content;
+    return add(wrap, node);
+  }
+
+  function actionBox(c) {
+    var box = el("div", "action");
+    var status = el("div", "status");
+    status.setAttribute("role", "status");
+
+    if (c.team_message) {
+      var message = c.team_message;
+      var copyTeam = button(t.copyTeam + " " + message.team, !c.draft);
+      var teamStatus = el("div", "status");
+      teamStatus.setAttribute("role", "status");
+      copyTeam.addEventListener("click", function () { copy(message.text, teamStatus); });
+      add(box, el("strong", "", t.teamTitle + " " + message.team), el("div", "team", message.text),
+        add(el("div", "row"), copyTeam), teamStatus);
+    }
+    if (!c.draft) return box;
+
+    var d = c.draft, boxes = [];
+    if (d.checks.length) {
+      add(box, el("strong", "", t.before));
+      d.checks.forEach(function (text, i) {
+        var input = el("input");
+        input.type = "checkbox";
+        input.id = "check-" + c.id + "-" + i;
+        boxes.push(input);
+        box.appendChild(add(el("label", "check"), input, el("span", "", text)));
+      });
+    }
+
+    var subject = el("input"), body = el("textarea");
+    subject.type = "text";
+    var details = add(el("details"), el("summary", "", t.read), add(el("div"),
+      el("div", "", t.to + ": " + d.to_name + " <" + d.to + ">"),
+      field(c, "subject", t.subject, subject, d.subject),
+      field(c, "body", t.body, body, d.body)));
+
+    var create = button(wasCreated(c) ? t.again : t.create, true);
+    create.id = "create-" + c.id;
+    var copyEmail = button(t.copy, false);
+    var busy = false;
+    if (wasCreated(c)) say(status, "", t.earlier);
+
+    function allChecked() { return boxes.every(function (b) { return b.checked; }); }
+    copyEmail.addEventListener("click", function () {
+      if (!allChecked()) return say(status, "bad", t.need);
+      copy(t.to + ": " + d.to + "\n" + t.subject + ": " + subject.value + "\n\n" + body.value, status);
+    });
+    create.addEventListener("click", async function () {
+      if (busy) return;
+      if (!allChecked()) return say(status, "bad", t.need);
+      if (!subject.value.trim() || !body.value.trim()) return say(status, "bad", t.empty);
+      busy = true;
+      create.setAttribute("aria-disabled", "true");
+      say(status, "", t.working);
+      try {
+        var mcp = await gmail;
+        if (!mcp) return say(status, "bad", t.off);
+        // One call per click, and no automatic retry: a retry could create two drafts.
+        var result = await mcp.callTool("Gmail", "create_draft",
+          { to: [d.to], subject: subject.value.trim(), body: body.value.trim() }, { cache: false });
+        remember(c);
+        create.textContent = t.again;
+        say(status, "ok", t.done);
+        var url = result && result.payload && result.payload.viewUrl;
+        if (typeof url === "string" && url.indexOf("https://mail.google.com/") === 0) {
+          var link = el("a", "", t.open);
+          link.href = url;
+          status.appendChild(link);
+        }
+      } catch (error) {
+        say(status, "bad", errorText(error));
+      } finally {
+        busy = false;
+        create.removeAttribute("aria-disabled");
+      }
+    });
+    return add(box, details, add(el("div", "row"), create, copyEmail), status);
+  }
+
+  function fact(dl, label, content) {
+    if (!content || (Array.isArray(content) && !content.length)) return;
+    var dd = el("dd");
+    if (Array.isArray(content)) dd.appendChild(list(content)); else dd.textContent = content;
+    add(dl, el("dt", "", label), dd);
+  }
+  function customer(c, rank) {
+    var article = el("article", "customer");
+    var meta = [c.arr === null ? "ARR: " + t.unknown : "$" + Math.round(c.arr).toLocaleString("en-US") + " ARR"];
+    if (!c.renewal_date || c.days_to_renewal === null) meta.push(t.renews + ": " + t.unknown);
+    else meta.push(t.renews + " " + c.renewal_date + " (" + Math.abs(c.days_to_renewal) + " " +
+      (c.days_to_renewal < 0 ? t.overdue : t.days) + ")");
+    var dl = el("dl", "facts");
+    fact(dl, t.why, c.why);
+    fact(dl, t.evidence, c.evidence);
+    fact(dl, t.action, c.first_action);
+    fact(dl, t.unsure, c.not_sure);
+    return add(article, el("h3", "", rank + ". " + c.name), el("p", "meta", meta.join(" · ")), dl, actionBox(c));
+  }
+
+  var page = document.getElementById("page");
+  var header = add(el("header"), el("h1", "", t.title + ": " + data.owner),
+    el("p", "meta", data.date + " · " + t.folder + ": " + data.data_folder),
+    el("p", "", t.part1 + ": " + data.counts["1"] + " · " + t.part2 + ": " + data.counts["2"] + " · " + data.counts["0"] + " " + t.noAlert));
+  data.warnings.forEach(function (w) { header.appendChild(el("p", "warning", w)); });
+  add(header, add(el("div", "first"), el("strong", "", t.first), el("span", "", data.do_first)),
+    el("p", "muted", t.draftOnly));
+  page.appendChild(header);
+
+  [[1, t.part1], [2, t.part2]].forEach(function (part) {
+    var section = add(el("section"), el("h2", "", part[1]));
+    var rows = data.customers.filter(function (c) { return c.part === part[0]; });
+    if (!rows.length) section.appendChild(el("p", "muted", t.none));
+    rows.forEach(function (c, i) { section.appendChild(customer(c, i + 1)); });
+    page.appendChild(section);
+  });
+
+  if (data.usage.length) {
+    var table = el("table"), head = el("tr"), tbody = el("tbody");
+    t.cols.forEach(function (name) { var th = el("th", "", name); th.scope = "col"; head.appendChild(th); });
+    data.usage.forEach(function (u) {
+      var row = el("tr");
+      var source = u.data_source_connected === "true" ? t.yes : u.data_source_connected === "false" ? t.no : t.unknown;
+      var login = u.last_login_date ||
+        (u.accepted_people !== "" && u.accepted_people === u.people_never_logged_in ? t.never : t.unknown);
+      [u.name, value(u.accepted_people), value(u.people_never_logged_in), value(u.active_people_30d),
+        [u.mau_first, u.mau_middle, u.mau_last].map(value).join(" → "), login,
+        value(u.partners_connected), value(u.partners_with_overlaps), source
+      ].forEach(function (cell) { row.appendChild(el("td", "", cell)); });
+      tbody.appendChild(row);
+    });
+    add(table, add(el("thead"), head), tbody);
+    page.appendChild(add(el("section"), el("h2", "", t.usage), add(el("div", "table"), table),
+      el("p", "muted", t.usageNote), list(data.usage.map(function (u) { return u.name + ": " + u.note; }))));
+  }
+  if (data.pass_on.length) {
+    var pass = add(el("section"), el("h2", "", t.pass));
+    data.pass_on.forEach(function (group) { add(pass, el("h3", "", group.team), list(group.items)); });
+    page.appendChild(pass);
+  }
+  if (data.also.length) {
+    page.appendChild(add(el("section"), el("h2", "", t.also), el("p", "muted", t.alsoNote), list(data.also)));
+  }
+})();
+</script>

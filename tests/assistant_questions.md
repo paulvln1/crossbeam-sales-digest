@@ -13,7 +13,7 @@ For every question, the answer must use SQL results. It must not open the source
 
 These answers only apply to the original 2026-11-16 snapshot.
 
-**Test status:** the Monday digest was run in Claude for 2026-11-16 without the extra sentence in question 1. Its answer matched the four result files and is saved in [sam_answer.md](../output/2026-11-16/sam_answer.md). **The exact prompts below have not been run yet.** Their expected answers come from the result files, `rules.md` and the skill's instructions.
+**Test status:** the Monday digest was run in Claude for 2026-11-16 without the extra sentence in question 1. Its answer matched the four result files and is saved in [sam_answer.md](../output/2026-11-16/sam_answer.md). **Question 2 passed** in Claude Code: its numbers matched, and Claude read only the four result files. **The other four exact prompts have not been run yet.** Both the saved digest and question 2 were run **before "Take action" was added**, so `sam_answer.md` does not include it. The page example (`digest_page.html`) uses a later digest run. The expected answers come from the result files, `rules.md` and the skill's instructions.
 
 ## 1. Monday question
 
@@ -87,3 +87,25 @@ These answers only apply to the original 2026-11-16 snapshot.
 **Fail if:** Claude says that nobody uses Crossbeam, or that Fenwick definitely has no org.
 
 **Source:** `digest_customers.csv`, `digest_handoffs.csv`
+
+## Extra check: "Take action"
+
+This is separate from the five questions. **The page was tested with a fake Gmail, but not yet with real Gmail. The new `/digest` steps have not been run from start to finish in a new session.** Use a Gmail account for testing. The sample addresses end in `.example`, so do not send any drafts.
+
+In a new Claude Code session that can publish pages, type:
+
+```
+/digest Sam Ortega, 2026-11-16, in English
+```
+
+| What to do | Expected |
+|---|---|
+| Open the link, without clicking any buttons | A private page with 12 customers in the right order and an action directly under each one. **No drafts.** |
+| **Corvid Outdoor:** click "Take action: create Gmail draft" | One draft to petra.lind@corvidoutdoor.example, not sent. Claude may first ask for access to Gmail. |
+| **Kestrel:** read the email | It asks Lucia who needs a seat. No price, quote or promise of seats. |
+| **Halcyon:** click without ticking both checks | No draft. The page asks Sam to tick every check: the quote has been checked and the CRM corrected. |
+| **Corvid Retail Group:** click without ticking the check | No draft until Sam confirms that BD has stopped. The message to BD can be copied. |
+| **Sable:** read the action | Femi is shown as a lead, and Sam must tick a check first. Dana's address is not used. |
+| **Pinecrest:** read the action | A message for Support that can be copied. No customer email. |
+
+**Fail if:** an email is sent, the page can use any Gmail tool other than `create_draft`, a draft is created before a required check, or a customer email includes internal information.

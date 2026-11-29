@@ -22,7 +22,7 @@ Results are saved in `output/<date>/`. `customer_overview.csv` has **one row per
 
 **Next week:** put the six files in a new folder, then type `/digest Sam Ortega, 2026-11-23, folder next_week, in English`. The defaults are today's date, `data` and French, so **always give the date with a saved snapshot**.
 
-**Take action:** if Claude can publish pages, it creates a private page with an action under each customer: a Gmail draft, a message for another team, or both. Required checks come first, and **the page cannot send or read emails**. Otherwise, Sam can ask in the chat, where these limits are only instructions. *Tested with a fake Gmail, not real Gmail.* Using real customer data on claude.ai needs approval.
+**Take action:** if Claude can publish pages, it creates a private page with an action under each customer: a Gmail draft, a message for another team, or both. Required checks come first, and **the page cannot send or read emails**. Otherwise, Sam can ask in the chat, where these limits are only instructions. *Buttons, checks and errors were tested with a fake Gmail. Creating a draft also worked with real Gmail.* Using real customer data on claude.ai needs approval.
 
 **In production (not tested):** Sam uploads [digest.zip](dist/digest.zip) in Claude's Skills settings and uses the read-only SQL connector. The zip does not work with CSV files alone. After changing the SQL or skill, run `.venv/bin/python build_skill.py`.
 

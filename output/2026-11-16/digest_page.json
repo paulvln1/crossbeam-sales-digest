@@ -1,0 +1,224 @@
+{
+  "lang": "en",
+  "data_folder": "data",
+  "warnings": [],
+  "do_first": "Halcyon Travel: Sam checks the renewal quote against billing (30 seats, $24,000 ARR) before sending it, because the renewal is on 2026-11-30.",
+  "customers": [
+    {
+      "id": "BIL-520",
+      "why": [
+        "The renewal is in 14 days.",
+        "Billing and the CRM differ. Billing: 30 seats and $24,000 ARR. CRM: 50 seats and $40,000 ARR."
+      ],
+      "evidence": [
+        "On 2026-10-27, Ilse Brouwer said they downgraded to 30 seats in June. Ilse asked why the invoice is right but the renewal quote mentions 50 seats (ACT-0021).",
+        "Seat demand is 18, so 30 seats are enough. 16 people were active in the last 30 days."
+      ],
+      "first_action": "Sam checks the quote against billing before sending it. RevOps corrects the CRM. Sam then contacts Ilse Brouwer, who raised the question.",
+      "team_message": {
+        "team": "RevOps",
+        "text": "Hi team, please check and correct the CRM values for Halcyon Travel (BIL-520, ACC-020).\n\nBilling: 30 seats, $24,000 ARR.\nCRM: 50 seats, $40,000 ARR.\n\nOn 2026-10-27, the customer said they downgraded to 30 seats in June. They asked why the renewal quote mentions 50 (ACT-0021). The renewal is on 2026-11-30. Please tell me when the CRM is corrected."
+      },
+      "draft": {
+        "to": "ilse.brouwer@halcyontravel.example",
+        "subject": "Your Crossbeam renewal",
+        "body": "Hi Ilse,\n\nThank you for asking about the number of seats in your renewal quote. I checked it against your billing, which shows 30 seats.\n\nWhen would be a good time to go over the renewal together?\n\nBest,\nSam"
+      }
+    },
+    {
+      "id": "BIL-506",
+      "why": "Usage has stopped. Nobody has logged in for 23 days. The last login was on 2026-10-24.",
+      "evidence": [
+        "34 people have access, and all of them have logged in before. 28 were active in the last 30 days, but none after 2026-10-24.",
+        "Monthly active users were stable over the last 3 full months: 27, 28, then 28.",
+        "BD sent cold emails to Carmen Velasco and Ian Whitlock on 2026-11-10 (ACT-0010, ACT-0011). On 2026-11-12, Carmen replied that they are already a customer and asked to be taken off the list (ACT-0012).",
+        "On 2026-10-28, Carmen talked about plans to bring co-selling to the Outdoor team, which has its own contract and budget (ACT-0009)."
+      ],
+      "first_action": "Riley Chen in BD stops the emails to Carmen Velasco and Ian Whitlock. Once BD confirms, Sam calls Carmen to ask what changed. Carmen's request stops BD's emails. It does not stop Sam from calling about the current contract.",
+      "not_sure": "We do not know why logins stopped. BD's emails were sent after the last login, so they came after usage stopped. Ask Carmen what changed.",
+      "team_message": {
+        "team": "BD",
+        "text": "Hi Riley, Corvid Retail Group (BIL-506) is already a customer. Please stop all BD emails to Carmen Velasco and Ian Whitlock.\n\nThe emails were sent on 2026-11-10 and logged on ACC-008 (ACT-0010, ACT-0011). On 2026-11-12, Carmen asked to be taken off the list (ACT-0012).\n\nPlease tell me when the emails have stopped. I will wait for your reply before I contact Carmen."
+      },
+      "draft": {
+        "to": "carmen.velasco@corvidretail.example",
+        "subject": "Catching up",
+        "body": "Hi Carmen,\n\nI am sorry about the recent sales email from our team. Those emails to you have now stopped.\n\nI would like to hear how things are going with Crossbeam. When would be a good time for a short call?\n\nBest,\nSam"
+      }
+    },
+    {
+      "id": "BIL-502",
+      "why": [
+        "The renewal is in 34 days.",
+        "Usage has stopped. Nobody has logged in for 15 days. The last login was on 2026-11-01.",
+        "Usage is falling. Monthly active users went from 11 to 7 to 4 over the last 3 full months, a 64% drop."
+      ],
+      "evidence": [
+        "28 people have access. 6 never logged in, 8 were active in the last 90 days and 4 in the last 30 days.",
+        "On 2026-07-18, Gwen Ashby said the partner program was paused during a restructuring and expected usage to dip over the summer (ACT-0002).",
+        "On 2026-10-30, Rafael Ibarra, the CFO, said they are reviewing their tools before any renewal. Rafael wants to see the value in numbers by early December (ACT-0003)."
+      ],
+      "first_action": "Sam calls Gwen Ashby to ask what changed and whether the partner program is still paused. This must happen before Sam prepares the value conversation with Rafael Ibarra. Use real numbers and do not hide the drop.",
+      "not_sure": "Gwen's last conversation is from July, so we do not know if the program is still paused. It may not explain the recent drop.",
+      "draft": {
+        "to": "gwen.ashby@brightpathlearning.example",
+        "subject": "Your partner program",
+        "body": "Hi Gwen,\n\nWhen we spoke in July, you said the partner program was paused during your restructuring. I would like to hear where things stand now.\n\nWhen would be a good time for a short call?\n\nBest,\nSam"
+      }
+    },
+    {
+      "id": "BIL-513",
+      "why": "There is no active contact. Every customer needs at least 2.",
+      "evidence": [
+        "Two emails to Dana Okafor bounced, on 2026-10-14 and 2026-10-29, because the mailbox does not exist (ACT-0015, ACT-0016). Do not use this address.",
+        "People still use the product: 12 were active in the last 30 days, and the last login was on 2026-11-13."
+      ],
+      "first_action": "Sam asks Femi Adeyemi who the right contact is. Femi is a lead to check: a product admin who last logged in on 2026-11-07.",
+      "not_sure": "Femi is not a confirmed contact. Being an admin does not prove that Femi owns the partnership. We also do not know if Dana has left.",
+      "draft": {
+        "to": "femi.adeyemi@sableinsurance.example",
+        "subject": "Who is the right contact?",
+        "body": "Hi Femi,\n\nI am Sam from Crossbeam. Could you tell me who the right person at Sable Insurance is for me to contact?\n\nThank you,\nSam"
+      }
+    },
+    {
+      "id": "BIL-522",
+      "why": [
+        "The renewal is in 50 days.",
+        "Nobody has ever logged in, and the org is 314 days old.",
+        "There is only 1 active contact. Every customer needs at least 2."
+      ],
+      "evidence": [
+        "5 people have access, and none of them has ever logged in. No partner or data source is connected.",
+        "On 2026-01-05, Eva Sorensen wrote that the team would start after its busy season (ACT-0023). This is the latest email or call we have."
+      ],
+      "first_action": "Sam offers Eva Sorensen a launch session and agrees on a date. During that conversation, Sam asks Eva to introduce a second person and checks whether Blake Ueda is the right one.",
+      "not_sure": "Blake Ueda is a lead to check: a product admin who has never logged in. Blake is not a confirmed contact. We do not know if the team's plans have changed since January.",
+      "draft": {
+        "to": "eva.sorensen@juniperrow.example",
+        "subject": "Getting your team started with Crossbeam",
+        "body": "Hi Eva,\n\nIn January, you said your team would get started after your busy season. I would be happy to run a launch session for your team.\n\nWhat date would work for you?\n\nBest,\nSam"
+      }
+    },
+    {
+      "id": "BIL-501",
+      "why": "More seats are needed: 25 are needed and 20 were bought, so 5 are missing. If seats were taken back from people inactive for 90 days, 2 would still be missing. 5 people are waiting. The rough estimate is $12,000 in extra ARR. This is not a quote or a forecast.",
+      "evidence": "On 2026-11-04, Hanne Solberg said two new partner managers start in December and asked how to add seats during the contract (ACT-0001).",
+      "first_action": "Sam asks Hanne Solberg who still needs a seat, before preparing a quote.",
+      "not_sure": "We do not know if the two new partner managers are already among the 5 people waiting.",
+      "draft": {
+        "to": "hanne.solberg@halvorsenfreight.example",
+        "subject": "Who needs a Crossbeam seat?",
+        "body": "Hi Hanne,\n\nWhen we spoke on 4 November, you said two new partner managers start in December, and you asked how to add seats.\n\nCould you send me the names of everyone who still needs a seat, including the new partner managers if they do?\n\nThank you,\nSam"
+      }
+    },
+    {
+      "id": "BIL-511",
+      "why": "More seats are needed: 32 are needed and 25 were bought, so 7 are missing. The total was 34 before we excluded 1 internal account and 1 automated account. If seats were taken back from people inactive for 90 days, 4 would still be missing. 10 people are waiting. The rough estimate is $11,760 in extra ARR. This is not a quote or a forecast.",
+      "evidence": "On 2026-11-06, Lucia Ferrante said several reps are waiting for access. Lucia thought they still had seats left (ACT-0014).",
+      "first_action": "Sam asks Lucia Ferrante who still needs a seat. Before sending any quote, Sam also checks whether the 2 excluded accounts use seats.",
+      "not_sure": "We do not know if the 2 excluded accounts use seats. Sam can ask Lucia who needs a seat before this is checked.",
+      "draft": {
+        "to": "lucia.ferrante@kestrelpay.example",
+        "subject": "Who needs a Crossbeam seat?",
+        "body": "Hi Lucia,\n\nWhen we spoke on 6 November, you said several reps were waiting for access.\n\nCould you send me the names of everyone who still needs a seat?\n\nThank you,\nSam"
+      }
+    },
+    {
+      "id": "BIL-515",
+      "why": "No data source is connected. 9 partners are connected, but none has overlaps.",
+      "evidence": "On 2026-10-24, Hugo Brandt was frustrated because they connected nine partners and see nothing. Hugo wants to add more (ACT-0019).",
+      "first_action": "Sam offers to help Hugo Brandt connect a data source before they add more partners.",
+      "draft": {
+        "to": "hugo.brandt@gantrycloud.example",
+        "subject": "Help connecting a data source",
+        "body": "Hi Hugo,\n\nWhen we spoke on 24 October, you said you had connected nine partners but could not see anything, and that you wanted to add more.\n\nI would like to help your team connect a data source before you add more partners. When would be a good time for a short session?\n\nBest,\nSam"
+      }
+    },
+    {
+      "id": "BIL-514",
+      "why": "There is only 1 active contact. Every customer needs at least 2. The two records for Priya Nair (CON-1401, CON-1402) are for the same person.",
+      "evidence": "On 2026-11-02, Priya was the only person driving the program and asked for help getting sales leadership involved (ACT-0017). On 2026-10-19, no one else from Arbor joined the report review (ACT-0018).",
+      "first_action": "Sam asks Priya Nair to introduce someone from sales leadership, and checks with Priya whether Noor Garza is also a good contact.",
+      "not_sure": "Noor Garza is a lead to check: a product admin who last logged in on 2026-11-05. Noor is not a confirmed contact.",
+      "draft": {
+        "to": "priya.nair@arborcivic.example",
+        "subject": "Getting sales leadership involved",
+        "body": "Hi Priya,\n\nWhen we spoke on 2 November, you asked for help getting sales leadership involved in the partner program.\n\nCould you introduce me to the person on that team you would like to involve?\n\nThank you,\nSam"
+      }
+    },
+    {
+      "id": "BIL-525",
+      "why": "No org is linked, 46 days after the contract started. Seat demand, usage, partners and data source are unknown. Unknown does not mean zero.",
+      "evidence": "On 2026-09-30, the contract was signed for 8 seats from 1 October. Iris Moreau will be the admin, and the kickoff still had to be booked once the team was set up (ACT-0024).",
+      "first_action": "RevOps checks whether an org already exists. If it does not, Sam books the kickoff with Iris Moreau.",
+      "not_sure": "An org may already exist under another name or domain. We do not know if the team is set up.",
+      "team_message": {
+        "team": "RevOps",
+        "text": "Hi team, please check whether Fenwick Labs Ltd (BIL-525, ACC-025) already has an org.\n\nThe CRM org id is empty, and we found no matching org. The contract started 46 days before 2026-11-16.\n\nIf an org exists, please check it and correct the link. If not, please tell me so I can book the kickoff."
+      },
+      "draft": {
+        "to": "iris.moreau@fenwicklabs.example",
+        "subject": "Booking your Crossbeam kickoff",
+        "body": "Hi Iris,\n\nI would like to book your Crossbeam kickoff. When would be a good time for you and your team?\n\nBest,\nSam"
+      }
+    },
+    {
+      "id": "BIL-507",
+      "why": "The renewal is in 76 days. There is no other alert.",
+      "evidence": "All 4 people with access were active in the last 30 days. Seat demand is 4, and 5 seats were bought.",
+      "first_action": "Sam prepares the renewal as usual with Petra Lind.",
+      "draft": {
+        "to": "petra.lind@corvidoutdoor.example",
+        "subject": "Your Crossbeam renewal",
+        "body": "Hi Petra,\n\nYour Crossbeam renewal is coming up on 31 January 2027. When would be a good time to talk about it?\n\nBest,\nSam"
+      }
+    },
+    {
+      "id": "BIL-518",
+      "why": "The product data shows no connected data source. 3 partners are connected, but none has overlaps.",
+      "evidence": "On 2026-10-11, Ruth Calloway said they had connected their CRM the month before and that their three partners were set up (ACT-0020). The product data shows no connected data source.",
+      "first_action": "Support checks the CRM connection before Sam contacts Ruth Calloway.",
+      "not_sure": "What Ruth said and the product data do not match. Support needs to check. The result could change what Sam should say, so there is no customer email yet.",
+      "team_message": {
+        "team": "Support",
+        "text": "Hi team, please check the CRM connection for Pinecrest Dental Group (BIL-518, ORG-1018).\n\nOn 2026-10-11, Ruth Calloway said they had connected their CRM the month before and that their three partners were set up (ACT-0020). The product data shows 3 connected partners, no overlaps and no connected data source.\n\nPlease tell me what you find. I will wait for your reply before I contact the customer about this."
+      }
+    }
+  ],
+  "usage_notes": {
+    "BIL-520": "Usage is steady, so it is not a concern for this renewal. The seats and amount in the quote need checking first.",
+    "BIL-502": "The drop and the stop in logins are warning signs before the renewal, so Sam needs to understand what changed and show the CFO the real numbers.",
+    "BIL-522": "Nobody has started using the product, so the team needs a launch session before the renewal conversation.",
+    "BIL-507": "All 4 people with access were active in the last 30 days, so Sam can prepare the renewal as usual."
+  },
+  "pass_on": [
+    {
+      "team": "RevOps",
+      "items": [
+        "CRM values: Halcyon Travel (BIL-520) has 30 seats and $24,000 ARR in billing, but 50 seats and $40,000 ARR in the CRM.",
+        "Missing org: Fenwick Labs Ltd (BIL-525, ACC-025) has no org id in the CRM, and we found no matching org.",
+        "Links to confirm: Marlowe Analytics Ltd (BIL-504) has ORG-1004 in the CRM, but we used ORG-1041. For Tessel Inc. (BIL-505), we used ACC-005 and ORG-1005, and the CRM org id is empty. For Ostrava Robotics s.r.o. (BIL-510), we used ORG-1010, and the CRM org id is empty.",
+        "Other org: find the owner of ORG-1031 (pending), which is on the same domain as Quillon Health (BIL-503). On 2026-10-02, Lena Fairbanks said the marketing team had started its own workspace and was not sure who owns it (ACT-0004). Check whether this is the same org.",
+        "Contacts: for Sable Insurance (BIL-513), CON-1301 bounces but is not marked as left. For Arbor Civic (BIL-514), CON-1401 and CON-1402 are the same person, so review the merge. For Tessel Inc. (BIL-505), CON-0501 has an email domain that differs from the billing and org domains. For Corvid Retail Group (BIL-506), the emails of CON-0601 and CON-0602 are also on another live CRM account.",
+        "Call without an account: ACT-0008 was matched to Tessel Inc. (BIL-505) by the contact's email."
+      ]
+    },
+    {
+      "team": "BD",
+      "items": [
+        "Corvid Retail Group (BIL-506): stop Riley Chen's emails to customer contacts Carmen Velasco and Ian Whitlock. They are logged on ACC-008 (ACT-0010, ACT-0011). Carmen asked to be taken off the list (ACT-0012)."
+      ]
+    },
+    {
+      "team": "Support",
+      "items": [
+        "Pinecrest Dental Group (BIL-518, ORG-1018): the customer says their CRM is connected (ACT-0020), but the product data shows no connected data source."
+      ]
+    }
+  ],
+  "also": [
+    "Tessel Inc. (BIL-505): on 2026-10-08, Ama Owusu asked why their success manager never reaches out, and was interested in the partner attribution report (ACT-0008). Account and org: link to confirm.",
+    "Ostrava Robotics s.r.o. (BIL-510): on 2026-10-15, the customer asked for help mapping two new resellers (ACT-0013). Org: link to confirm."
+  ]
+}

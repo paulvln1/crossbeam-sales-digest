@@ -1,0 +1,33 @@
+billing_customer_id,billing_customer_name,account_id,account_link_status,is_shared_account,contact_id,first_name,last_name,email,title,is_primary,last_activity_date,person_key,contact_status,is_confirmed_duplicate,is_possible_duplicate,address_to_confirm,is_on_other_account
+BIL-501,Halvorsen Freight AS,ACC-001,linked,0,CON-0101,hanne,solberg,hanne.solberg@halvorsenfreight.example,Head of Partnerships,true,2026-11-04,hanne.solberg@halvorsenfreight.example,active,0,0,0,0
+BIL-501,Halvorsen Freight AS,ACC-001,linked,0,CON-0102,mats,ekdahl,mats.ekdahl@halvorsenfreight.example,Partner Manager,false,2026-10-21,mats.ekdahl@halvorsenfreight.example,active,0,0,0,0
+BIL-502,Brightpath Learning Inc,ACC-002,linked,0,CON-0201,gwen,ashby,gwen.ashby@brightpathlearning.example,Director of Partnerships,true,2026-07-18,gwen.ashby@brightpathlearning.example,active,0,0,0,0
+BIL-502,Brightpath Learning Inc,ACC-002,linked,0,CON-0202,rafael,ibarra,rafael.ibarra@brightpathlearning.example,CFO,false,2026-10-30,rafael.ibarra@brightpathlearning.example,active,0,0,0,0
+BIL-503,Quillon Health,ACC-003,linked,0,CON-0301,lena,fairbanks,lena.fairbanks@quillonhealth.example,VP Alliances,true,2026-10-02,lena.fairbanks@quillonhealth.example,active,0,0,0,0
+BIL-503,Quillon Health,ACC-003,linked,0,CON-0302,omar,haddad,omar.haddad@quillonhealth.example,Partner Ops Manager,false,2026-09-12,omar.haddad@quillonhealth.example,active,0,0,0,0
+BIL-504,Marlowe Analytics Ltd,ACC-004,linked,0,CON-0401,nell,brannigan,nell.brannigan@marloweanalytics.example,Head of Channel,true,2026-08-20,nell.brannigan@marloweanalytics.example,active,0,0,0,0
+BIL-504,Marlowe Analytics Ltd,ACC-004,linked,0,CON-0402,theo,grant,theo.grant@marloweanalytics.example,Partner Manager,false,2026-10-30,theo.grant@marloweanalytics.example,active,0,0,0,0
+BIL-505,Tessel Inc.,ACC-005,provisional,0,CON-0501,victor,albescu,victor.albescu@tessellate.example,Partnerships Lead,true,2026-05-14,victor.albescu@tessellate.example,active,0,0,1,0
+BIL-505,Tessel Inc.,ACC-005,provisional,0,CON-0502,ama,owusu,ama.owusu@tessel.example,RevOps Manager,false,2026-10-08,ama.owusu@tessel.example,active,0,0,0,0
+BIL-506,Corvid Retail Group,ACC-006,linked,0,CON-0601,carmen,velasco,carmen.velasco@corvidretail.example,SVP Partnerships,true,2026-10-28,carmen.velasco@corvidretail.example,active,0,0,0,1
+BIL-506,Corvid Retail Group,ACC-006,linked,0,CON-0602,ian,whitlock,ian.whitlock@corvidretail.example,Alliances Manager,false,2026-09-30,ian.whitlock@corvidretail.example,active,0,0,0,1
+BIL-507,Corvid Outdoor LLC,ACC-007,linked,0,CON-0701,petra,lind,petra.lind@corvidoutdoor.example,Ecommerce Partnerships,true,2026-09-05,petra.lind@corvidoutdoor.example,active,0,0,0,0
+BIL-507,Corvid Outdoor LLC,ACC-007,linked,0,CON-0702,jonas,berg,jonas.berg@corvidoutdoor.example,Marketing Operations Manager,false,2026-10-12,jonas.berg@corvidoutdoor.example,active,0,0,0,0
+BIL-510,Ostrava Robotics s.r.o.,ACC-010,linked,0,CON-1001,tomas,dvorak,tomas.dvorak@ostrava-robotics.example,Channel Manager,true,2026-10-15,tomas.dvorak@ostrava-robotics.example,active,0,0,0,0
+BIL-510,Ostrava Robotics s.r.o.,ACC-010,linked,0,CON-1002,klara,novak,klara.novak@ostrava-robotics.example,Head of Sales,false,2026-09-22,klara.novak@ostrava-robotics.example,active,0,0,0,0
+BIL-511,Kestrel Payments,ACC-011,linked,0,CON-1101,lucia,ferrante,lucia.ferrante@kestrelpay.example,Director of Partnerships,true,2026-11-06,lucia.ferrante@kestrelpay.example,active,0,0,0,0
+BIL-511,Kestrel Payments,ACC-011,linked,0,CON-1102,ben,okoro,ben.okoro@kestrelpay.example,Partner Marketing Manager,false,2026-10-01,ben.okoro@kestrelpay.example,active,0,0,0,0
+BIL-513,Sable Insurance,ACC-013,linked,0,CON-1301,dana,okafor,dana.okafor@sableinsurance.example,Partnerships Director,true,2026-08-25,dana.okafor@sableinsurance.example,bounced,0,0,0,0
+BIL-514,Arbor Civic,ACC-014,linked,0,CON-1401,priya,nair,priya.nair@arborcivic.example,Partnerships Manager,true,2026-11-02,priya.nair@arborcivic.example,active,1,0,0,0
+BIL-514,Arbor Civic,ACC-014,linked,0,CON-1402,p,nair,pnair@arborcivic.example,,false,2026-10-19,priya.nair@arborcivic.example,active,1,0,0,0
+BIL-515,Gantry Cloud,ACC-015,linked,0,CON-1501,hugo,brandt,hugo.brandt@gantrycloud.example,VP Partnerships,true,2026-10-24,hugo.brandt@gantrycloud.example,active,0,0,0,0
+BIL-515,Gantry Cloud,ACC-015,linked,0,CON-1502,mei,tanaka,mei.tanaka@gantrycloud.example,Partner Operations Manager,false,2026-10-24,mei.tanaka@gantrycloud.example,active,0,0,0,0
+BIL-518,Pinecrest Dental Group,ACC-018,linked,0,CON-1801,ruth,calloway,ruth.calloway@pinecrestdental.example,Operations Director,true,2026-10-11,ruth.calloway@pinecrestdental.example,active,0,0,0,0
+BIL-518,Pinecrest Dental Group,ACC-018,linked,0,CON-1802,dev,patel,dev.patel@pinecrestdental.example,Office Systems Manager,false,2026-10-11,dev.patel@pinecrestdental.example,active,0,0,0,0
+BIL-520,Halcyon Travel,ACC-020,linked,0,CON-2001,ilse,brouwer,ilse.brouwer@halcyontravel.example,Head of Partnerships,true,2026-10-27,ilse.brouwer@halcyontravel.example,active,0,0,0,0
+BIL-520,Halcyon Travel,ACC-020,linked,0,CON-2002,ruben,vos,ruben.vos@halcyontravel.example,Finance Manager,false,2026-10-27,ruben.vos@halcyontravel.example,active,0,0,0,0
+BIL-521,Brisk Mobility,ACC-021,linked,0,CON-2101,noah,gallo,noah.gallo@briskmobility.example,Partnerships Manager,true,2026-11-11,noah.gallo@briskmobility.example,active,0,0,0,0
+BIL-521,Brisk Mobility,ACC-021,linked,0,CON-2102,lea,martin,lea.martin@briskmobility.example,RevOps Lead,false,2026-11-11,lea.martin@briskmobility.example,active,0,0,0,0
+BIL-522,Juniper Row,ACC-022,linked,0,CON-2201,eva,sorensen,eva.sorensen@juniperrow.example,Founder,true,2026-01-05,eva.sorensen@juniperrow.example,active,0,0,0,0
+BIL-525,Fenwick Labs Ltd,ACC-025,linked,0,CON-2501,iris,moreau,iris.moreau@fenwicklabs.example,Head of Partnerships,true,2026-09-30,iris.moreau@fenwicklabs.example,active,0,0,0,0
+BIL-525,Fenwick Labs Ltd,ACC-025,linked,0,CON-2502,kai,lindgren,kai.lindgren@fenwicklabs.example,Partner Operations Lead,false,2026-09-30,kai.lindgren@fenwicklabs.example,active,0,0,0,0

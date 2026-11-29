@@ -1,0 +1,5 @@
+priority_part,priority_rank,billing_customer_id,billing_customer_name,owner,renewal_date,days_to_renewal,date_to_confirm,org_link_status,is_shared_org,seats_bought,accepted_people,people_never_logged_in,active_people_30d,active_people_90d,last_login_date,days_since_login,mau_first,mau_middle,mau_last,mau_drop_percent,never_started_alert,declining_alert,stopped_alert,partners_connected,partners_with_overlaps,data_source_connected,usage_check
+1,1,BIL-520,Halcyon Travel,Sam Ortega,2026-11-30,14,0,linked,0,30,18,0,16,16,2026-11-16,0,16,16,16,0.0,0,0,0,10,9,true,
+1,3,BIL-502,Brightpath Learning Inc,Sam Ortega,2026-12-20,34,0,linked,0,30,28,6,4,8,2026-11-01,15,11,7,4,64.0,0,1,1,3,2,true,
+1,5,BIL-522,Juniper Row,Sam Ortega,2027-01-05,50,0,linked,0,5,5,5,0,0,,,0,0,0,,1,0,0,0,0,false,
+2,6,BIL-507,Corvid Outdoor LLC,Sam Ortega,2027-01-31,76,0,linked,0,5,4,0,4,4,2026-11-12,4,3,4,4,-33.0,0,0,0,3,2,true,

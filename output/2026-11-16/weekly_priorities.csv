@@ -1,0 +1,18 @@
+priority_part,priority_rank,billing_customer_id,billing_customer_name,owner,arr_usd,renewal_date,days_to_renewal,ranking_days,is_urgent_renewal,reason_renewal,reason_renewal_date,reason_crm_values,reason_never_started,reason_declining,reason_stopped,reason_contacts,reason_no_contact,reason_seats,reason_no_data_source,reason_no_org,has_unknown_data
+0,1,BIL-503,Quillon Health,Sam Ortega,90000.0,2027-02-15,91,,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,2,BIL-505,Tessel Inc.,Sam Ortega,30000.0,2027-02-15,91,,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,3,BIL-504,Marlowe Analytics Ltd,Sam Ortega,24000.0,2027-05-10,175,,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,4,BIL-510,Ostrava Robotics s.r.o.,Sam Ortega,12000.0,2027-04-01,136,,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,5,BIL-521,Brisk Mobility,Sam Ortega,12000.0,2027-10-19,337,,0,0,0,0,0,0,0,0,0,0,0,0,0
+1,1,BIL-520,Halcyon Travel,Sam Ortega,24000.0,2026-11-30,14,14,1,1,0,1,0,0,0,0,0,0,0,0,0
+1,2,BIL-506,Corvid Retail Group,Sam Ortega,72000.0,2027-06-30,226,,0,0,0,0,0,0,1,0,0,0,0,0,0
+1,3,BIL-502,Brightpath Learning Inc,Sam Ortega,36000.0,2026-12-20,34,34,0,1,0,0,0,1,1,0,0,0,0,0,0
+1,4,BIL-513,Sable Insurance,Sam Ortega,30000.0,2027-03-20,124,,0,0,0,0,0,0,0,1,1,0,0,0,0
+1,5,BIL-522,Juniper Row,Sam Ortega,7500.0,2027-01-05,50,50,0,1,0,0,1,0,0,1,0,0,0,0,0
+2,1,BIL-501,Halvorsen Freight AS,Sam Ortega,48000.0,2027-03-01,105,,0,0,0,0,0,0,0,0,0,1,0,0,0
+2,2,BIL-511,Kestrel Payments,Sam Ortega,42000.0,2027-08-01,258,,0,0,0,0,0,0,0,0,0,1,0,0,0
+2,3,BIL-515,Gantry Cloud,Sam Ortega,28000.0,2027-05-31,196,,0,0,0,0,0,0,0,0,0,0,1,0,0
+2,4,BIL-514,Arbor Civic,Sam Ortega,10000.0,2027-02-28,104,,0,0,0,0,0,0,0,1,0,0,0,0,0
+2,5,BIL-525,Fenwick Labs Ltd,Sam Ortega,9600.0,2027-10-01,319,,0,0,0,0,0,0,0,0,0,0,0,1,1
+2,6,BIL-507,Corvid Outdoor LLC,Sam Ortega,9000.0,2027-01-31,76,76,0,1,0,0,0,0,0,0,0,0,0,0,0
+2,7,BIL-518,Pinecrest Dental Group,Sam Ortega,8000.0,2027-07-01,227,,0,0,0,0,0,0,0,0,0,0,1,0,0
